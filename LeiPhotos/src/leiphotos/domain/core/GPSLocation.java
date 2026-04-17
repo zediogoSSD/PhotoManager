@@ -1,4 +1,5 @@
 package leiphotos.domain.core;
+
 import leiphotos.domain.facade.GPSCoordinates;
 import leiphotos.utils.RegExpMatchable;
 

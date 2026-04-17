@@ -1,34 +1,73 @@
 package leiphotos.domain.core;
 
+import leiphotos.domain.facade.GPSCoordinates;
 import leiphotos.domain.facade.IPhoto;
+import leiphotos.utils.RegExpMatchable;
+
+import java.io.File;
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 
-public class Photo implements IPhoto, RegExprMatchable{
+public class Photo implements IPhoto, RegExpMatchable{
 
-    public Photo(String title, LocalDateTime date, PhotoMetadata metadata//, patchToFile?) {
+    private final String title;
+    private final LocalDateTime dateAddedToLib;
+    private final PhotoMetadata metadata;
+    private final File pathToFile;
+    private boolean favourite;
+
+    public Photo(String title, LocalDateTime dateAddedToLib, PhotoMetadata metadata, File pathToFile) {
         this.title = title;
-        this.date = date;
+        this.dateAddedToLib = dateAddedToLib;
         this.metadata = metadata;
-        //toFile?
+        this.pathToFile = pathToFile;
         this.favourite = false;
     }
 
-    public String title() { return title; }
-
-    public LocalDateTime capturedDate() { return metadata.date; }
-
-    public LocalDateTime capturedDate() { return date; }
-
-    public PhotoMetaData metadata() { return metadata; }
-
-    public boolean isFavourite() { return favourite; }
-
-    public void toggleFavourite() { favourite = !favourite; }
-
-    //public int size() { return }
-
-    public boolean matches(String regexp) {
-        this.title.matches(regexp) || metadata.matches(regexp);
+    @Override
+    public String title() {
+        return title;
     }
+
+    @Override
+    public LocalDateTime capturedDate() {
+        return metadata.date();
+    }
+
+    @Override
+    public LocalDateTime addedDate() {
+        return dateAddedToLib;
+    }
+
+    @Override
+    public boolean isFavourite() {
+        return favourite;
+    }
+
+    @Override
+    public void toggleFavourite() {
+        favourite = !favourite;
+    }
+
+    @Override
+    public Optional<? extends GPSCoordinates> getPlace() {
+        return metadata.location();
+    }
+
+    @Override
+    public long size() {
+        return pathToFile.length();
+    }
+
+    @Override
+    public File file() {
+        return pathToFile;
+    }
+
+    @Override
+    public boolean matches(String regexp) {
+        return title.matches(regexp) || metadata.matches(regexp);
+    }
+}
 

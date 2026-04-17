@@ -6,7 +6,8 @@ import leiphotos.utils.RegExpMatchable;
 
 public record PhotoMetadata(Optional<GPSLocation> location, LocalDateTime date, String camera, String manufacturer)
         implements RegExpMatchable {
-        @Override
+
+    @Override
     public boolean matches(String regex) {
         return camera.matches(regex) || manufacturer.matches(regex) || location.isPresent() && location.get().matches(regex);
     }
