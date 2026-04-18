@@ -1,62 +1,68 @@
 package leiphotos.domain.core;
 
-import domain.core.events.PhotoAddedLibraryEvent;
-import domain.core.events.PhotoChangedLibraryEvent;
-import domain.core.events.PhotoRemovedLibraryEvent;
-import domain.facade.IPhoto;
-import utils.AbsSubject;
+import leiphotos.domain.core.events.PhotoAddedLibraryEvent;
+import leiphotos.domain.core.events.PhotoChangedLibraryEvent;
+import leiphotos.domain.core.events.PhotoLibraryEvent;
+import leiphotos.domain.core.events.PhotoRemovedLibraryEvent;
+import leiphotos.domain.facade.IPhoto;
+import leiphotos.utils.AbsSubject;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
 
+public class MainLibrary extends AbsSubject<PhotoLibraryEvent> implements Library {
 
-public class MainLibrary extends AbsSubject implements Library {
-    private final List<Photo> photos;
-
-    public MainLibrary() {
-        this.photos = new ArrayList<>();
-    }
-
-   
-    public boolean addPhoto(Photo photo) {
-        if (!photos.contains(photo)) {
-            photos.add(photo);
-            emitEvent(new PhotoAddedLibraryEvent(photo, photo));
-            return true;
-        }
-        return false;
-    }
-
-    
-    public boolean removePhoto(Photo photo) {
-        if (photos.remove(photo)) {
-            emitEvent(new PhotoRemovedLibraryEvent(this, photo));
-            return true;
-        }
-        return false;
-    }
-
-    
-    public void setFavourite(Photo photo, boolean favourite) {
-        if (photos.contains(photo)) {
-            photo.setFavourite(favourite);
-            emitEvent(new PhotoChangedLibraryEvent(this, photo));
-        }
-    }
-
-    
-    public boolean hasPhoto(IPhoto photo) {
-        return photos.contains(photo);
-    }
+    private Collection<IPhoto> photos = new LinkedHashSet<>();
 
     @Override
-    public List<IPhoto> getPhotos() {
-        return Collections.unmodifiableList(new ArrayList<>(photos));
-    }
-    public
-    @Override
-    public int numberOfPhotos() {
+    public int getNumberOfPhotos() {
         return photos.size();
+    }
+
+    @Override
+    public boolean addPhoto(IPhoto photo) {
+        if (photos.add(photo)) {
+            emitEvent(new PhotoAddedLibraryEvent(photo, this));
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean deletePhoto(IPhoto photo) {
+        if (photos.remove(photo)) {
+            emitEvent(new PhotoRemovedLibraryEvent(photo, this));
+            return true;
+        }
+        return false;
+    }
+
+    public boolean photoChanged(IPhoto photo) {
+        if (photos.contains(photo)) {
+            emitEvent(new PhotoChangedLibraryEvent(photo, this));
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public Collection<IPhoto> getPhotos() {
+        return photos;
+    }
+
+    @Override
+    public Collection<IPhoto> getMatches(String regexp) {
+        return photos.stream().filter(p -> p.matches(regexp)).toList();
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("***** MAIN PHOTO LIBRARY: ").append(photos.size()).append(" photos *****\n");
+        photos.stream()
+                .sorted(Comparator.comparing(p -> p.file().getPath()))
+                .forEach(p -> sb.append(p).append("\n"));
+        return sb.toString();
     }
 }
