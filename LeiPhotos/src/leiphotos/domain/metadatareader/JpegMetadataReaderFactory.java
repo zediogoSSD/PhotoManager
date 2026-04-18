@@ -8,7 +8,7 @@ import java.io.FileNotFoundException;
 public enum JpegMetadataReaderFactory {
     INSTANCE;
 
-    JpegMetadataReader createMetadataReader(File file) throws
+    public JpegMetadataReader createMetadataReader(File file) throws
             JpegMetadataException, java.io.FileNotFoundException {
 
         if(!file.exists())
