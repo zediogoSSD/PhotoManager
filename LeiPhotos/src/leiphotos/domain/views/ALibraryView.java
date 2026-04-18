@@ -13,10 +13,9 @@ public abstract class ALibraryView implements ILibraryView {
     private final Predicate<IPhoto> filter;
     private Comparator<IPhoto> comparator;
 
-    public ALibraryView(Library library, Predicate<IPhoto> filter, Comparator<IPhoto> comparator) {
+    public ALibraryView(Library library, Predicate<IPhoto> filter) {
         this.library = library;
         this.filter = filter;
-        this.comparator = comparator;
     }
 
     @Override
