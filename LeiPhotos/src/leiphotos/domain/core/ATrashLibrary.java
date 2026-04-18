@@ -2,56 +2,53 @@ package leiphotos.domain.core;
 
 import leiphotos.domain.facade.IPhoto;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.Collection;
 
 
 public abstract class ATrashLibrary implements TrashLibrary {
 
-    private final List<Photo> photos;
+    protected final ArrayList<IPhoto> photos = new ArrayList<>();
 
-    protected ATrashLibrary() {
-        this.photos = new ArrayList<>();
+    public int getNumberOfPhotos() {
+        return photos.size();
     }
 
-    /**
-     * Moves a photo to the trash.
-     *
-     * @param photo the photo to trash
-     */
-    public void addPhoto(Photo photo) {
-        if (!photos.contains(photo)) {
-            photos.add(photo);
+    public boolean addPhoto(IPhoto photo) {
+        if(photos.contains(photo)) {
+            return false;
         }
+        photos.add(photo);
+        return true;
     }
 
-    /**
-     * Permanently removes a photo from the trash.
-     * Called internally by {@link #clean()}.
-     *
-     * @param photo the photo to remove
-     */
-    protected void removePhoto(Photo photo) {
-        photos.remove(photo);
+    public boolean deletePhoto(IPhoto photo) {
+        if (photos.contains(photo)) {
+            photos.remove(photo);
+            return true;
+        }
+        return false;
     }
 
-    /**
-     * Returns a read-only snapshot of trashed photos.
-     * Before returning, checks whether it is time to clean
-     * and runs the clean-up if so.
-     */
-    @Override
-    public List<IPhoto> getPhotos() {
-        if (cleaningTime()) {
+    public Collection<IPhoto> getMatches(String regexp) {
+        return photos.stream().filter(p -> p.matches(regexp)).toList();
+    }
+
+    public boolean deleteAll() {
+        if(!photos.isEmpty()) {
+            photos.clear();
+            return true;
+        }
+        return false;
+    }
+
+    public Collection<IPhoto> getPhotos() {
+        if(cleaningTime()) {
             clean();
         }
-        return Collections.unmodifiableList(new ArrayList<>(photos));
+        return photos;
     }
-    protected List<Photo> getTrashedPhotos() {
-        return Collections.unmodifiableList(photos);
-    }
-
-    protected abstract boolean cleaningTime();
 
     protected abstract void clean();
+
+    protected abstract boolean cleaningTime();
 }
