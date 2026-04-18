@@ -13,22 +13,22 @@ import leiphotos.domain.facade.IPhoto;
  */
 public interface TrashLibrary extends Library{
 
-	/**
-	 * Returns a collection of the photos in the library.
-	 * Has side-effects: some, undefined, criteria over
-	 * the photos is checked when this method is call
-	 * and may result in photos to be removed from the library   
-	 * 
-	 * @return A collection of the photos in the library
-	 * @ensures \result != null
-	 */
-	@Override
-	public Collection<IPhoto> getPhotos();
+    /**
+     * Returns a collection of the photos in the library.
+     * Has side-effects: some, undefined, criteria over
+     * the photos is checked when this method is call
+     * and may result in photos to be removed from the library   
+     * 
+     * @return A collection of the photos in the library
+     * @ensures \result != null
+     */
+    @Override
+    public Collection<IPhoto> getPhotos();
 
-	/**
-	 * Removes all photos in the library
-	 *
-	 * @returns if some photo was removed
-	 */	
-	public boolean deleteAll();
+    /**
+     * Removes all photos in the library
+     *
+     * @returns if some photo was removed
+     */    
+    public boolean deleteAll();
 }
