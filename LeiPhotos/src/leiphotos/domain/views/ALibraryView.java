@@ -16,11 +16,13 @@ public abstract class ALibraryView implements ILibraryView {
     public ALibraryView(Library library, Predicate<IPhoto> filter) {
         this.library = library;
         this.filter = filter;
+        this.comparator = Comparator.comparingLong(IPhoto::size);
     }
 
     @Override
     public void setComparator(Comparator<IPhoto> c) {
-        this.comparator = c;
+        if(c != null)
+            this.comparator = c;
     }
 
      @Override
@@ -30,12 +32,12 @@ public abstract class ALibraryView implements ILibraryView {
 
      @Override
     public List<IPhoto> getPhotos() {
-        return library.getPhotos().stream().filter(filter).sorted().toList();
+        return library.getPhotos().stream().filter(filter).sorted(comparator).toList();
     }
 
      @Override
     public List<IPhoto> getMatches(String regexp) {
-        return library.getPhotos().stream().filter(filter).filter(p -> p.matches(regexp)).sorted().toList();
+        return library.getPhotos().stream().filter(filter).filter(p -> p.matches(regexp)).sorted(comparator).toList();
     }
 
 }
