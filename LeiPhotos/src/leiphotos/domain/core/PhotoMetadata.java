@@ -9,6 +9,8 @@ public record PhotoMetadata(Optional<GPSLocation> location, LocalDateTime date, 
 
     @Override
     public boolean matches(String regex) {
-        return camera.matches(regex) || manufacturer.matches(regex) || location.isPresent() && location.get().matches(regex);
+        return (camera != null && camera.matches(regex)) ||
+                (manufacturer != null && manufacturer.matches(regex)) ||
+                (location.isPresent() && location.get().matches(regex));
     }
 }
