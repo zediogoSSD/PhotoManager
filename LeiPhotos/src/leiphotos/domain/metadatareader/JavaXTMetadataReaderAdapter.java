@@ -1,26 +1,28 @@
-import LocalDateTime;
+package leiphotos.domain.metadatareader;
+
+import leiphotos.services.JavaXTJpegMetadataReader;
+import java.time.LocalDateTime;
 
 public class JavaXTMetadataReaderAdapter implements JpegMetadataReader{
 
-    private JavaXTMetadataReaderAdapter metadataReaderAdapter;
+    private final JavaXTJpegMetadataReader reader;
 
-    public String getCamera() {
-        return metadataReaderAdapter.getCamera();
+    public JavaXTMetadataReaderAdapter(JavaXTJpegMetadataReader reader) {
+        this.reader = reader;
     }
 
-    public String getManufacter() {
-        metadataReaderAdapter.getManufacter();
-    }
+    @Override
+    public String getCamera() { return reader.getCamera(); }
 
-    public LocalDateTime getDate() {
-        metadataReaderAdapter.getDate();
-    }
+    @Override
+    public String getManufacturer() { return reader.getManufacturer(); }
 
-    public String getAperture() {
-        metadataReaderAdapter.getAperture();
-    }
+    @Override
+    public LocalDateTime getDate() { return reader.getDate(); }
 
-    public double[] getGpsLocation() {
-        metadataReaderAdapter.getGpsLocation();
-    }
+    @Override
+    public String getAperture() { return reader.getAperture(); }
+
+    @Override
+    public double[] getGpsLocation() { return reader.getGpsLocation(); }
 }
