@@ -69,5 +69,18 @@ public class Photo implements IPhoto, RegExpMatchable{
     public boolean matches(String regexp) {
         return title.matches(regexp) || metadata.matches(regexp) || pathToFile.getName().matches(regexp);
     }
+
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Photo other)) return false;
+        return pathToFile.equals(other.pathToFile);
+    }
+
+    @Override
+    public int hashCode() {
+        return pathToFile.hashCode();
+    }
 }
 
