@@ -42,7 +42,16 @@ class PhotoTest {
 
 	@Test
 	void testCreatePhotoWithGPS() {
-		//COMPLETE METHOD
+		LocalDateTime expectedCapturedDate = LocalDateTime.of(2024, 1, 1, 0, 0);
+		GPSLocation gps = new GPSLocation(38.70, -9.19, "Lisboa");
+		PhotoMetadata meta = new PhotoMetadata(Optional.of(gps), expectedCapturedDate, "test camera", "test manufacturer");
+		File expectedFile = new File("test.jpg");
+		String expectedTitle = "Test Photo";
+		LocalDateTime expectedAddedDate = LocalDateTime.now();
+		Photo photo = new Photo(expectedTitle, expectedAddedDate, meta, expectedFile);
+
+		assertEquals(Optional.of(gps), photo.getPlace());
+		assertEquals(expectedCapturedDate, photo.capturedDate());
 	}
 
 	@Test
@@ -74,7 +83,9 @@ class PhotoTest {
 		MockFile expectedFile = new MockFile("test.jpg", expectedSize);
 		String expectedTitle = "Test Photo";
 		LocalDateTime expectedAddedDate = LocalDateTime.now();
-		//COMPLETE METHOD
+
+		Photo photo = new Photo(expectedTitle, expectedAddedDate, meta, expectedFile);
+		assertEquals(expectedSize, photo.size());
 	}
 
 	@Test
@@ -89,12 +100,19 @@ class PhotoTest {
 
 	@Test
 	void testMatchesTitle() {
-		//COMPLETE METHOD
+		PhotoMetadata meta = new PhotoMetadata(Optional.empty(), LocalDateTime.now(), "", "");
+		Photo photo = new Photo("Test Photo", LocalDateTime.now(), meta, new File("test.jpg"));
+
+		assertTrue(photo.matches("Test.*"));
+		assertFalse(photo.matches("Other.*"));
 	}
 
 	@Test
 	void testMatchesFile() {
-		//COMPLETE METHOD
+		PhotoMetadata meta = new PhotoMetadata(Optional.empty(), LocalDateTime.now(), "Canon", "");
+		Photo photo = new Photo("Test Photo", LocalDateTime.now(), meta, new File("test.jpg"));
+
+		assertTrue(photo.matches("Canon.*"));
 	}
 
 	@Test
@@ -103,7 +121,14 @@ class PhotoTest {
 		File file2 = new File("test2.jpg");
 		File file3 = new File("test1.jpg");
 
-		//COMPLETE METHOD
+		PhotoMetadata meta = new PhotoMetadata(Optional.empty(), LocalDateTime.now(), "", "");
+
+		Photo photo1 = new Photo("Title", LocalDateTime.now(), meta, file1);
+		Photo photo2 = new Photo("Title", LocalDateTime.now(), meta, file2);
+		Photo photo3 = new Photo("Title", LocalDateTime.now(), meta, file3);
+
+		assertEquals(photo1, photo3);
+		assertFalse(photo1.equals(photo2));
 	}
 
 	@Test
@@ -111,7 +136,14 @@ class PhotoTest {
 		File file1 = new File("test1.jpg");
 		File file2 = new File("test2.jpg");
 
-		//COMPLETE METHOD
+		PhotoMetadata meta = new PhotoMetadata(Optional.empty(), LocalDateTime.now(), "", "");
+
+		Photo photo1 = new Photo("Title", LocalDateTime.now(), meta, file1);
+		Photo photo2 = new Photo("Title", LocalDateTime.now(), meta, file1);
+		Photo photo3 = new Photo("Title", LocalDateTime.now(), meta, file2);
+
+		assertEquals(photo1.hashCode(), photo2.hashCode());
+		assertFalse(photo1.hashCode() == photo3.hashCode());
 	}
 
 }

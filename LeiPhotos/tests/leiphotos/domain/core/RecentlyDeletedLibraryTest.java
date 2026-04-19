@@ -15,8 +15,8 @@ import leiphotos.domain.facade.IPhoto;
 
 class RecentlyDeletedLibraryTest {
 
-	private static final int SECONDS_IN_TRASH = 0; //CHANGE ME
-	private static final int SECONDS_TO_CHECK = 0;  //CHANGE ME
+	private static final int SECONDS_IN_TRASH = 15;
+	private static final int SECONDS_TO_CHECK = 5;
 	
 	private RecentlyDeletedLibrary library;
 
@@ -38,7 +38,10 @@ class RecentlyDeletedLibraryTest {
 	void testAddExistingPhoto() {
 		MockPhoto photo = new MockPhoto(new File("Test.jpg"));
 
-		//COMPLETE ME
+		library.addPhoto(photo);
+
+		assertFalse(library.addPhoto(photo));
+		assertEquals(1, library.getNumberOfPhotos());
 	}
 
 
@@ -46,9 +49,10 @@ class RecentlyDeletedLibraryTest {
 	void testDeletePhoto() {
 		MockPhoto photo = new MockPhoto(new File("Test.jpg"));
 		library.addPhoto(photo);
-		
-		//COMPLETE ME
-		
+
+		assertTrue(library.deletePhoto(photo));
+		assertFalse(library.getPhotos().contains(photo));
+		assertEquals(0, library.getNumberOfPhotos());
 	}
 
 	@Test
@@ -56,8 +60,9 @@ class RecentlyDeletedLibraryTest {
 		MockPhoto photo1 = new MockPhoto(new File("One.jpg"));
 		MockPhoto photo2 = new MockPhoto(new File("Two.jpg"));
 		library.addPhoto(photo1);
-		
-		//COMPLETE ME
+
+		assertFalse(library.deletePhoto(photo2));
+		assertEquals(1, library.getNumberOfPhotos());
 	}
 
 
@@ -68,15 +73,16 @@ class RecentlyDeletedLibraryTest {
 		library.addPhoto(photo1);
 		library.addPhoto(photo2);
 
-		//COMPLETE ME
+		assertTrue(library.deleteAll());
+		assertEquals(0, library.getNumberOfPhotos());
+		assertTrue(library.getPhotos().isEmpty());
 	}
 
 	@Test
 	void testGetMatchesEmpty() {
 		Collection<IPhoto> matches = library.getMatches(".*");
 		assertNotNull(matches);
-
-		//COMPLETE ME
+		assertTrue(matches.isEmpty());
 	}
 
 	@Test
@@ -87,8 +93,9 @@ class RecentlyDeletedLibraryTest {
 		library.addPhoto(photoN);
 		Collection<IPhoto> matches = library.getMatches(".*");
 
-		//COMPLETE ME
-		
+		assertEquals(1, matches.size());
+		assertTrue(matches.contains(photoY));
+		assertFalse(matches.contains(photoN));
 	}
 
 	@Test
@@ -99,9 +106,8 @@ class RecentlyDeletedLibraryTest {
 		library.addPhoto(photo2);
 		Thread.sleep(SECONDS_IN_TRASH * 1000);
 		Collection<IPhoto> photos = library.getPhotos();
-		
-		//COMPLETE ME
-		
+
+		assertTrue(photos.isEmpty());
 	}
 
 
@@ -112,8 +118,10 @@ class RecentlyDeletedLibraryTest {
 		library.addPhoto(photo1);
 		library.addPhoto(photo2);
 		Collection<IPhoto> photos = library.getPhotos();
-		
-		//COMPLETE ME	
+
+		assertEquals(2, photos.size());
+		assertTrue(photos.contains(photo1));
+		assertTrue(photos.contains(photo2));
 	}
 
 	@Test
@@ -124,10 +132,17 @@ class RecentlyDeletedLibraryTest {
 		library.addPhoto(photo2);
 		Thread.sleep(SECONDS_TO_CHECK * 1000);
 		Collection<IPhoto> photos = library.getPhotos();
-		
-		//COMPLETE ME
+
+		assertEquals(2, photos.size());
+		assertTrue(photos.contains(photo1));
+		assertTrue(photos.contains(photo2));
 	}
-	
-	//COMPLETE ME
+
+	//novo
+	@Test
+	void testDeleteAllEmptyLibrary() {
+		assertFalse(library.deleteAll());
+		assertEquals(0, library.getNumberOfPhotos());
+	}
 
 }
