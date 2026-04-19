@@ -6,7 +6,11 @@ import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-
+/**
+ * A trash library that automatically deletes photos after 15 seconds.
+ * Checks for photos to delete every 5 seconds when getPhotos() is called.
+ * Extends ATrashLibrary implementing the cleaning criteria.
+ */
 public class RecentlyDeletedLibrary extends ATrashLibrary {
 
     private final Map<IPhoto, LocalDateTime> deletedPhotos = new LinkedHashMap<>();

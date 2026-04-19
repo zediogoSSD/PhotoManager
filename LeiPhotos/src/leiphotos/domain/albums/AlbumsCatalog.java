@@ -9,13 +9,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-
+/**
+ * Catalog that manages all albums in the LEIPhotos application.
+ * Stores albums in a map indexed by name.
+ * Implements IAlbumsCatalog to provide album management operations.
+ */
 public class AlbumsCatalog implements IAlbumsCatalog {
 
     private final MainLibrary library;
     private final Map<String, IAlbum> albums;
 
-    
+    /**
+     * Creates a new AlbumsCatalog associated to the given library.
+     *
+     * @param library the main library this catalog belongs to
+     */
     public AlbumsCatalog(MainLibrary library) {
         this.library = library;
         this.albums  = new LinkedHashMap<>();

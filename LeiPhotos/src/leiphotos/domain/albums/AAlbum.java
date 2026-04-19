@@ -7,13 +7,20 @@ import leiphotos.domain.facade.IPhoto;
 
 import java.util.*;
 
-
+/**
+ * An abstract implementation of the IAlbum interface, providing common functionality for all album types.
+ * This class manages a collection of photos and listens for photo removal events from the main library.
+ */
 public abstract class AAlbum implements IAlbum {
 
     private final String name;
     private final Set<IPhoto> photos;
 
-
+    /** Constructor for AAlbum.
+     *
+     * @param name    The name of the album.
+     * @param library The main library to register the album as a listener for photo removal events.
+     */
     protected AAlbum(String name, MainLibrary library) {
         this.name = name;
         this.photos = new LinkedHashSet<>();

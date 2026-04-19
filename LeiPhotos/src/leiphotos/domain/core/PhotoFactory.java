@@ -8,9 +8,25 @@ import java.io.File;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
+/**
+ * Singleton factory for creating Photo objects from JPEG files.
+ * Uses JpegMetadataReaderFactory to read metadata from the file
+ * and creates a Photo with the extracted information.
+ */
 public enum PhotoFactory {
     INSTANCE;
 
+    /**
+     * Creates a Photo from a JPEG file at the given path.
+     * Reads the metadata from the file using JpegMetadataReaderFactory
+     * and creates a Photo with the extracted information.
+     *
+     * @param title the title to assign to the photo
+     * @param pathToPhotoFile the path to the JPEG file
+     * @return a new Photo with the extracted metadata
+     * @throws java.io.FileNotFoundException if the file does not exist
+     * @throws JpegMetadataException if the metadata cannot be read
+     */
     public Photo createPhoto(String title, String pathToPhotoFile)
             throws java.io.FileNotFoundException, JpegMetadataException {
 

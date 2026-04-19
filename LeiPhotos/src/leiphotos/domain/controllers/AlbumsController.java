@@ -9,11 +9,22 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
 
+/**
+ * Controller for managing albums in the LEIPhotos application.
+ * Delegates operations to IAlbumsCatalog and keeps track of
+ * the currently selected album.
+ */
 public class AlbumsController implements IAlbumsController {
 
     private final IAlbumsCatalog albumsCatalog;
     private Optional<String> selectedAlbum;
 
+    /**
+     * Creates a new AlbumsController with the given catalog.
+     * No album is selected initially.
+     *
+     * @param albumsCatalog the catalog of albums to manage
+     */
     public AlbumsController(IAlbumsCatalog albumsCatalog) {
         this.albumsCatalog = albumsCatalog;
         this.selectedAlbum = Optional.empty();

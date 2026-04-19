@@ -8,10 +8,20 @@ import leiphotos.domain.views.IViewsCatalog;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Controller for managing views in the LEIPhotos application.
+ * Delegates operations to IViewsCatalog to retrieve and filter photos
+ * from different view types.
+ */
 public class ViewsController implements IViewsController {
 
     private final IViewsCatalog viewsCatalog;
 
+    /**
+     * Creates a new ViewsController with the given views catalog.
+     *
+     * @param viewsCatalog the catalog of views to manage
+     */
     public ViewsController(IViewsCatalog viewsCatalog) {
         this.viewsCatalog = viewsCatalog;
     }

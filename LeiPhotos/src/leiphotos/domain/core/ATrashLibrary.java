@@ -4,7 +4,11 @@ import leiphotos.domain.facade.IPhoto;
 import java.util.ArrayList;
 import java.util.Collection;
 
-
+/**
+ * Abstract skeleton implementation of TrashLibrary.
+ * Defines the structure for trash libraries, leaving the cleaning
+ * criteria to be defined by subclasses through clean() and cleaningTime().
+ */
 public abstract class ATrashLibrary implements TrashLibrary {
 
     protected final ArrayList<IPhoto> photos = new ArrayList<>();

@@ -9,6 +9,12 @@ import java.time.LocalDateTime;
 import java.util.Optional;
 
 
+/**
+ * Represents a photo in the LEIPhotos application.
+ * Stores the photo's title, metadata, file path, and favourite status.
+ * Implements IPhoto to expose photo properties and RegExpMatchable
+ * to support searching by title, metadata or filename.
+ */
 public class Photo implements IPhoto, RegExpMatchable{
 
     private final String title;
@@ -17,6 +23,14 @@ public class Photo implements IPhoto, RegExpMatchable{
     private final File pathToFile;
     private boolean favourite;
 
+    /**
+     * Creates a new Photo with the given title, date, metadata and file.
+     *
+     * @param title the title of the photo
+     * @param dateAddedToLib the date the photo was added to the library
+     * @param metadata the metadata of the photo
+     * @param pathToFile the file containing the photo
+     */
     public Photo(String title, LocalDateTime dateAddedToLib, PhotoMetadata metadata, File pathToFile) {
         this.title = title;
         this.dateAddedToLib = dateAddedToLib;

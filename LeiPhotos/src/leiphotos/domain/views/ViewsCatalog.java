@@ -9,10 +9,24 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Catalog of library views, one for each ViewsType.
+ * Creates and stores the following views:
+ * ALL_MAIN - all photos in the main library
+ * ALL_TRASH - all photos in the trash library
+ * FAVOURITES - favourite photos in the main library
+ * MOST_RECENT - photos captured in the last 12 months
+ */
 public class ViewsCatalog implements IViewsCatalog {
 
     private final Map<ViewsType, ILibraryView> views = new HashMap<>();
 
+    /**
+     * Creates a new ViewsCatalog with views for the given libraries.
+     *
+     * @param library the main library
+     * @param trash the trash library
+     */
     public ViewsCatalog(MainLibrary library, TrashLibrary trash) {
         views.put(ViewsType.ALL_MAIN, new MainLibraryView(library, p -> true));
         views.put(ViewsType.ALL_TRASH, new TrashLibraryView(trash));

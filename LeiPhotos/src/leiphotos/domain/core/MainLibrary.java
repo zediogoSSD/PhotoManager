@@ -11,9 +11,14 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
 
+/**
+ * Represents the main photo library in the LEIPhotos application.
+ * Notifies observers when photos are added, removed or changed.
+ * Extends AbsSubject to support the Observer pattern.
+ */
 public class MainLibrary extends AbsSubject<PhotoLibraryEvent> implements Library {
 
-    private Collection<IPhoto> photos = new LinkedHashSet<>();
+    private final Collection<IPhoto> photos = new LinkedHashSet<>();
 
     @Override
     public int getNumberOfPhotos() {
